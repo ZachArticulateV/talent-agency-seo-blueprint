@@ -1,0 +1,309 @@
+/* ============================================================
+   Print stylesheet for The Talent Agency SEO Blueprint
+   Strategy: invert to paper-on-ink for legibility + ink savings.
+   Keep brand gradient on key headlines so the AV identity carries
+   through. Page-break before each top-level <section>.
+   ============================================================ */
+
+@page {
+  size: Letter;
+  margin: 0.75in 0.6in 0.85in 0.6in;
+}
+
+@page :first {
+  margin: 0;
+}
+
+@media print {
+
+  /* ── COLOR + TYPE INVERSION ─────────────────────────────── */
+  html, body {
+    background: #FFFFFF !important;
+    background-image: none !important;
+    color: #08080A !important;
+    font-size: 11pt;
+    line-height: 1.5;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  /* Hide screen-only chrome */
+  .no-print,
+  .grid-overlay,
+  nav.av-nav,
+  .skip-link {
+    display: none !important;
+  }
+
+  /* Layout reset for print */
+  .shell { z-index: auto; }
+  .container, .container-narrow {
+    max-width: 100% !important;
+    padding: 0 !important;
+  }
+
+  /* ── COVER (first page) ─────────────────────────────────── */
+  .cover {
+    padding: 1.5in 0.7in 1in !important;
+    background:
+      radial-gradient(800px 500px at 80% 0%, rgba(123,63,191,.16), transparent 60%),
+      radial-gradient(600px 400px at 0% 100%, rgba(52,183,238,.10), transparent 60%),
+      #08080A !important;
+    color: #F5F1E8 !important;
+    page-break-after: always;
+    break-after: page;
+    height: 9.5in;
+    box-sizing: border-box;
+    overflow: hidden;
+  }
+  .cover-eyebrow { color: #C946C1 !important; }
+  .cover-eyebrow:before { background: #C946C1 !important; }
+  .cover h1 {
+    color: #F5F1E8 !important;
+    font-size: 60pt !important;
+    line-height: 1 !important;
+  }
+  .cover .sub {
+    color: rgba(245,241,232,.78) !important;
+    font-size: 14pt !important;
+    line-height: 1.4 !important;
+  }
+  .cover .sub b { color: #F5F1E8 !important; }
+  .cover-meta {
+    border-top-color: rgba(245,241,232,.18) !important;
+    color: rgba(245,241,232,.62) !important;
+    margin-top: 1.5in !important;
+    padding-top: 0.4in !important;
+  }
+  .cover-meta div b { color: #F5F1E8 !important; }
+
+  /* ── SECTION HANDLING ───────────────────────────────────── */
+  section {
+    padding: 0.3in 0 0.5in !important;
+    page-break-before: always;
+    break-before: page;
+  }
+  section:first-of-type { page-break-before: auto; break-before: auto; }
+
+  .section-head { margin-bottom: 0.3in !important; }
+
+  /* ── TYPOGRAPHY ─────────────────────────────────────────── */
+  h1, h2, h3, h4, h5, h6 { color: #08080A !important; }
+  h2.title {
+    color: #08080A !important;
+    font-size: 28pt !important;
+    line-height: 1.05 !important;
+    margin-bottom: 0.15in !important;
+  }
+  h2.title .brand-grad,
+  h1 .brand-grad,
+  .brand-grad {
+    background: linear-gradient(135deg, #C946C1 0%, #7B3FBF 50%, #34B7EE 100%) !important;
+    -webkit-background-clip: text !important;
+    background-clip: text !important;
+    color: transparent !important;
+    -webkit-text-fill-color: transparent;
+  }
+
+  .kicker {
+    color: #7B3FBF !important;
+    font-size: 8pt !important;
+  }
+  .kicker:before { color: rgba(8,8,10,.45) !important; }
+
+  .lede {
+    color: rgba(8,8,10,.7) !important;
+    font-size: 12pt !important;
+  }
+
+  /* ── PROSE ──────────────────────────────────────────────── */
+  .prose { color: #08080A !important; max-width: 100% !important; font-size: 11pt; }
+  .prose p { color: #08080A !important; max-width: 100% !important; }
+  .prose h3 {
+    color: #08080A !important;
+    font-size: 14pt !important;
+    margin-top: 0.25in !important;
+    page-break-after: avoid;
+    break-after: avoid;
+  }
+  .prose h4 {
+    color: #08080A !important;
+    font-size: 12pt !important;
+    page-break-after: avoid;
+    break-after: avoid;
+  }
+  .prose strong, .prose b { color: #08080A !important; font-weight: 700; }
+  .prose a { color: #5028B1 !important; text-decoration: underline; }
+  .prose ul, .prose ol { color: #08080A !important; }
+  .prose li::marker { color: #7B3FBF !important; }
+  .prose code {
+    background: #F0EBDE !important;
+    color: #08080A !important;
+    border: 1px solid rgba(8,8,10,.12) !important;
+    font-size: 0.9em;
+  }
+  .prose pre, .arch-tree {
+    background: #F5F1E8 !important;
+    border: 1px solid rgba(8,8,10,.12) !important;
+    color: #08080A !important;
+    page-break-inside: avoid;
+    break-inside: avoid;
+    font-size: 9pt !important;
+  }
+  .arch-tree .arch-root { color: #B23BAA !important; }
+  .arch-tree .arch-branch { color: #08080A !important; font-weight: 600; }
+  .arch-tree .arch-leaf { color: rgba(8,8,10,.72) !important; }
+  .arch-tree .arch-comment { color: rgba(8,8,10,.45) !important; }
+  .prose blockquote {
+    border-left-color: #7B3FBF !important;
+    color: rgba(8,8,10,.72) !important;
+  }
+
+  /* ── TABLES ─────────────────────────────────────────────── */
+  table, .data-table, .prose table {
+    background: #FFFFFF !important;
+    border-color: rgba(8,8,10,.18) !important;
+    font-size: 9.5pt !important;
+    page-break-inside: avoid;
+    break-inside: avoid;
+  }
+  th, td, .prose th, .prose td {
+    border-bottom-color: rgba(8,8,10,.10) !important;
+    color: #08080A !important;
+    padding: 6pt 8pt !important;
+  }
+  th, .prose th {
+    background: #F5F1E8 !important;
+    color: #08080A !important;
+    font-size: 8pt !important;
+  }
+  tr { page-break-inside: avoid; break-inside: avoid; }
+
+  /* ── KEYWORD TABLE COLORS ───────────────────────────────── */
+  .kw-table .kd-low { color: #0E8FBE !important; font-weight: 700; }
+  .kw-table .kd-med { color: #5028B1 !important; }
+  .kw-table .kd-high { color: #B23BAA !important; }
+  .kw-table .funnel-research { color: rgba(8,8,10,.55) !important; }
+  .kw-table .funnel-comparison { color: #5028B1 !important; }
+  .kw-table .funnel-booking { color: #0E8FBE !important; }
+
+  /* ── CALLOUTS ───────────────────────────────────────────── */
+  .callout {
+    background: #F8F4EA !important;
+    border: 1px solid rgba(8,8,10,.10) !important;
+    border-left: 3px solid #7B3FBF !important;
+    color: #08080A !important;
+    padding: 14pt 18pt !important;
+    page-break-inside: avoid;
+    break-inside: avoid;
+  }
+  .callout-quick {
+    background: #EAF6FC !important;
+    border-left-color: #0E8FBE !important;
+  }
+  .callout-key {
+    background: #FAEEF8 !important;
+    border-left-color: #B23BAA !important;
+  }
+  .callout-title { color: rgba(8,8,10,.55) !important; font-size: 8pt !important; }
+  .callout-quick .callout-title { color: #0E8FBE !important; }
+  .callout-key .callout-title { color: #B23BAA !important; }
+  .callout h3 {
+    color: #08080A !important;
+    font-size: 13pt !important;
+    margin-bottom: 6pt !important;
+  }
+  .callout p, .callout li { color: #08080A !important; font-size: 10pt !important; }
+  .callout strong { color: #08080A !important; }
+
+  /* ── SLC SIDEBAR ────────────────────────────────────────── */
+  .slc-sidebar {
+    background: #EAF6FC !important;
+    border-color: #0E8FBE !important;
+    color: #08080A !important;
+    padding: 14pt 18pt !important;
+    page-break-inside: avoid;
+    break-inside: avoid;
+  }
+  .slc-sidebar .callout-title { color: #0E8FBE !important; }
+  .slc-sidebar li::marker { color: #0E8FBE !important; }
+  .slc-sidebar li { color: #08080A !important; }
+
+  /* ── STAT BLOCKS ────────────────────────────────────────── */
+  .stat {
+    background: #FFFFFF !important;
+    border: 1px solid rgba(8,8,10,.14) !important;
+    padding: 12pt 14pt !important;
+    page-break-inside: avoid;
+    break-inside: avoid;
+  }
+  .stat-label { color: rgba(8,8,10,.55) !important; font-size: 8pt !important; }
+  .stat-caption { color: rgba(8,8,10,.62) !important; font-size: 9pt !important; }
+  .stat-grid { gap: 10pt !important; }
+
+  /* ── DEFINITION LIST ────────────────────────────────────── */
+  .defn {
+    border-top-color: rgba(8,8,10,.12) !important;
+    padding: 10pt 0 !important;
+    page-break-inside: avoid;
+    break-inside: avoid;
+  }
+  .defn dt { color: #08080A !important; font-size: 12pt !important; }
+  .defn dt .term-grad {
+    background: linear-gradient(135deg, #C946C1 0%, #7B3FBF 50%, #34B7EE 100%) !important;
+    -webkit-background-clip: text !important;
+    background-clip: text !important;
+    color: transparent !important;
+    -webkit-text-fill-color: transparent;
+    font-weight: 700;
+  }
+  .defn dd { color: rgba(8,8,10,.78) !important; font-size: 10.5pt !important; max-width: 100% !important; }
+
+  /* ── ROADMAP ────────────────────────────────────────────── */
+  .roadmap-row {
+    border-top-color: rgba(8,8,10,.18) !important;
+    padding: 14pt 0 !important;
+    page-break-inside: avoid;
+    break-inside: avoid;
+  }
+  .roadmap-row:first-child { border-top: 1px solid rgba(8,8,10,.18) !important; }
+  .roadmap-row:last-child { border-bottom: 1px solid rgba(8,8,10,.18) !important; }
+  .roadmap-phase { color: #7B3FBF !important; font-size: 8pt !important; }
+  .roadmap-phase b {
+    color: #08080A !important;
+    font-size: 16pt !important;
+    margin-top: 4pt !important;
+  }
+  .roadmap-content h4 { color: #08080A !important; font-size: 12pt !important; margin-bottom: 6pt !important; }
+  .roadmap-content ul { color: #08080A !important; font-size: 10pt !important; }
+  .roadmap-content li { color: #08080A !important; }
+  .roadmap-content li::marker { color: #7B3FBF !important; }
+
+  /* ── FOOTER ─────────────────────────────────────────────── */
+  footer {
+    background: #F8F4EA !important;
+    border-top-color: rgba(8,8,10,.12) !important;
+    color: #08080A !important;
+    margin-top: 0.3in !important;
+    padding: 0.4in 0 0.3in !important;
+    page-break-before: always;
+    break-before: page;
+  }
+  .foot-brand p { color: rgba(8,8,10,.7) !important; }
+  .foot-meta { color: rgba(8,8,10,.62) !important; }
+  .foot-meta a { color: #0E8FBE !important; text-decoration: underline; }
+  .foot-bottom {
+    border-top-color: rgba(8,8,10,.12) !important;
+    color: rgba(8,8,10,.55) !important;
+  }
+  .brand-line1 { color: #08080A !important; }
+  .brand-line2 { color: #0E8FBE !important; }
+
+  /* ── KEEP-TOGETHER RULES ────────────────────────────────── */
+  h2, h3, h4 { page-break-after: avoid; break-after: avoid; }
+  ul, ol { page-break-inside: avoid; break-inside: avoid; }
+  .section-head { page-break-after: avoid; break-after: avoid; }
+
+  /* Hide arrow glyphs in buttons (don't make sense in print) */
+  .arrow { display: none !important; }
+}
