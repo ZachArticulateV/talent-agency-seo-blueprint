@@ -306,4 +306,25 @@
 
   /* Hide arrow glyphs in buttons (don't make sense in print) */
   .arrow { display: none !important; }
+
+  /* -- PDF GRADIENT-TEXT FIX --------------------------------------
+     Headless Chromium emits gradient-clipped text as a paint pattern
+     that several PDF viewers (especially mobile) fail to render --
+     the gradient background bleeds through as a solid colored block
+     where the text should be. Override to solid brand violet so the
+     PDF renders cleanly everywhere. On-screen HTML is unaffected
+     because this rule lives inside @media print. */
+  h2.title .brand-grad,
+  h1 .brand-grad,
+  .brand-grad,
+  .defn dt .term-grad,
+  .hero-stat-num .accent,
+  .ai-overview-sources .ours {
+    background: none !important;
+    background-image: none !important;
+    -webkit-background-clip: border-box !important;
+    background-clip: border-box !important;
+    color: #7B3FBF !important;
+    -webkit-text-fill-color: #7B3FBF !important;
+  }
 }
